@@ -1,0 +1,32 @@
+# Dependencies and local tooling
+**/node_modules/
+**/.tools/
+**/android/.gradle/
+**/android/build/
+**/android/app/build/
+**/android/capacitor-cordova-android-plugins/build/
+**/android/.idea/
+**/.gradle/
+
+# Frontend/build artifacts
+**/dist/
+**/build/
+*.apk
+
+# Local runtime data and generated media
+**/output/
+**/input/
+**/temp/
+comfy-proxy/data/
+comfy-proxy/tmp-inpaint-*/
+*.log
+
+# Local secrets/configuration
+.env
+.env.*
+!.env.example
+
+# OS/editor files
+Thumbs.db
+.DS_Store
+.vscode/
