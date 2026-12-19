@@ -1,8 +1,0 @@
-<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cấu hình ImageGen</title><link rel="stylesheet" href="options.css"></head>
-<body><main><h1>Thư viện ChatGPT → ImageGen</h1><p>Chỉ chạy khi bạn tự bấm nút trong Thư viện. Không tự quét và không dùng OpenAI API.</p>
-<form id="config"><label for="backend">Địa chỉ backend</label><input id="backend" type="url" value="http://127.0.0.1:5174" required spellcheck="false"><small>Chỉ hỗ trợ địa chỉ máy này hoặc https://imagegen.example.ts.net</small>
-<label for="token">Mã truy cập ImageGen (APP_TOKEN)</label><input id="token" type="password" minlength="12" maxlength="512" autocomplete="off" required spellcheck="false"><small>Mã chỉ lưu trong Chrome trên máy này, không đồng bộ tài khoản Google.</small>
-<div class="actions"><button type="submit">Lưu cấu hình</button><button id="clear" type="button">Xoá mã đã lưu</button></div></form>
-<p id="status" role="status" aria-live="polite"></p><h2>Cho phép extension ở backend</h2><p>Nhờ người quản lý backend thêm origin sau vào <code>ALLOWED_ORIGINS</code>, giữ nguyên các origin đã có:</p><code id="origin"></code><p>Thay đổi cấu hình backend cần được áp dụng lúc phù hợp; extension không tự khởi động lại server.</p><p>Mã lưu cục bộ không phải kho mật khẩu mã hoá. Không chia sẻ hồ sơ Chrome hoặc thư mục chứa dữ liệu Chrome.</p>
-</main><script src="library-rules.js"></script><script src="options.js"></script></body></html>

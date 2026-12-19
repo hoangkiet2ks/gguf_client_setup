@@ -1,0 +1,16 @@
+{
+  "name": "imagegen",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix backend ci && npm --prefix frontend ci",
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "node --test backend/tests/*.test.js",
+    "test:frontend": "node --test frontend/tests/*.mjs",
+    "android:sync": "npm run build && npm --prefix frontend run android:sync"
+  }
+}

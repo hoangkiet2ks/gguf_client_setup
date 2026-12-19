@@ -17,8 +17,8 @@
 **/output/
 **/input/
 **/temp/
-comfy-proxy/data/
-comfy-proxy/tmp-inpaint-*/
+/data/
+/tmp-inpaint-*/
 *.log
 
 # Local secrets/configuration
@@ -36,3 +36,20 @@ Thumbs.db
 *.jks
 *.p12
 /share-clean/
+
+/ComfyUI/
+/.local-models/
+/.local-tests/
+/chatgpt-extension/
+/OpenPose.json
+/rapid*.json
+/qwen-edit*.json
+/swapface.json
+*.gguf
+*.safetensors
+__pycache__/
+*.pyc
+*.sqlite*
+*.db
+/frontend/android/app/capacitor.build.gradle
+/frontend/android/capacitor.settings.gradle

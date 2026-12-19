@@ -1,5 +1,0 @@
-:root { color-scheme: dark; font: 15px/1.5 system-ui,sans-serif; background: #161719; color: #e5e7eb; }
-body { margin: 0; padding: 28px 18px; } main { max-width: 640px; margin: auto; } h1 { font-size: 23px; } h2 { font-size: 17px; margin-top: 28px; }
-label { display: block; margin: 20px 0 6px; } input { box-sizing: border-box; width: 100%; padding: 11px; background: #25262a; color: inherit; border: 1px solid #555; border-radius: 8px; font: inherit; }
-small,p { color: #b7bdc9; } code { overflow-wrap: anywhere; } .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
-button { padding: 10px 16px; border-radius: 8px; border: 1px solid #777; background: #dde3ed; color: #191a1c; font: inherit; cursor: pointer; } button:focus-visible,input:focus-visible { outline: 2px solid #a3c4ff; outline-offset: 3px; } #clear { background: #25262a; color: #ddd; } #status { min-height: 24px; }
