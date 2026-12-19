@@ -1,0 +1,225 @@
+/* ── DenoiseSlider.css ────────────────────────────────────────── */
+
+.denoise-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slider-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+  min-width: 42px;
+  text-align: right;
+}
+
+/* Lock button */
+.lock-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border, #2e3346);
+  background: #1d2130;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.lock-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.lock-btn.unlocked {
+  color: var(--text-muted, #94a3b8);
+}
+
+.lock-btn.unlocked:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: #282e42;
+}
+
+.lock-btn.locked {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #090a0f;
+}
+
+.lock-btn.locked:hover {
+  background: #f1f5f9;
+  border-color: #f1f5f9;
+}
+
+/* Track */
+.slider-track-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-track-wrap input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #ffffff 0%,
+    #ffffff calc(var(--pct, 72) * 1%),
+    #2e3346 calc(var(--pct, 72) * 1%),
+    #2e3346 100%
+  );
+  outline: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.slider-track-wrap input[type=range]:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.slider-track-wrap.locked input[type=range] {
+  opacity: 0.5;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #090a0f;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+input[type=range]:disabled::-webkit-slider-thumb {
+  cursor: not-allowed;
+  border-color: #64748b;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+  transform: scale(1.1);
+}
+
+input[type=range]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #090a0f;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+input[type=range]:disabled::-moz-range-thumb {
+  cursor: not-allowed;
+  border-color: #64748b;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted, #94a3b8);
+  font-weight: 500;
+}
+
+/* Presets */
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: #0d0f18;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  transition: opacity 0.2s;
+}
+
+.preset-row.locked {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.preset-btn {
+  min-width: 0;
+  padding: 8px 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.preset-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.preset-btn.active {
+  background: #ffffff;
+  color: #090a0f;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.preset-btn:disabled {
+  cursor: not-allowed;
+}
+
+.reset-btn {
+  min-width: 0;
+  padding: 8px 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.reset-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.reset-btn:disabled {
+  cursor: not-allowed;
+}
+
+

@@ -28,13 +28,13 @@ if %errorlevel% neq 0 (
 )
 
 echo [2/2] Starting Proxy Server...
-start "Proxy_Server" cmd /c "cd /d H:\AI_Backup\SeverAi\comfy-proxy && node server.js"
+start "Proxy_Server" cmd /c "cd /d H:\AI_Backup\SeverAi\comfy-proxy && node be\server.js"
 
 echo.
 echo  ========================================
 echo    All services started!
 echo    - ComfyUI: http://127.0.0.1:8188
-echo    - Proxy:   http://localhost:3000
+echo    - Proxy:   http://localhost:5174
 echo  ========================================
 echo.
 echo  Press any key to close this window.

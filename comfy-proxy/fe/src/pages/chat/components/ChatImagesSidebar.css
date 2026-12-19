@@ -1,0 +1,20 @@
+.image-chat .chat-images-trigger { display: grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 8px; margin-left: auto; }
+.image-chat .chat-images-trigger svg { width: 20px; height: 20px; }
+.image-chat dialog.chat-images-sidebar { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(320px, 90vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; border-left: 1px solid #393a40; background: #191a1e; color: #dddde1; overflow: hidden; box-shadow: -10px 0 35px #0005; }
+.chat-images-sidebar::backdrop { background: #0004; }
+.chat-images-panel { height: 100%; display: flex; flex-direction: column; padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom); }
+.chat-images-panel > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid #303137; flex-shrink: 0; }
+.chat-images-panel h2 { font-size: .9rem; font-weight: 600; }
+.chat-images-panel h2 small { margin-left: 6px; color: #999ba5; font-size: .75rem; }
+.image-chat .chat-images-panel > header button { width: 36px; min-height: 36px; height: 36px; padding: 6px; border: 0; background: transparent; }
+.chat-images-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 0; display: flex; flex-direction: column; gap: 18px; }
+.chat-images-list > p { font-size: .8rem; line-height: 1.6; color: #a6a7b0; padding: 10px 2px; }
+.image-chat .chat-images-thumb { display: block; width: 100%; padding: 0; border: 1px solid #32333a; border-radius: 10px; overflow: hidden; background: #121316; }
+.chat-images-thumb img { display: block; width: 100%; height: 220px; object-fit: contain; }
+.chat-images-actions { display: flex; gap: 4px; padding-top: 5px; }
+.image-chat .chat-images-actions button, .image-chat .chat-images-actions a { display: grid; place-items: center; width: 32px; height: 32px; min-height: 32px; padding: 6px; border: 0; background: transparent; }
+.chat-images-actions svg { width: 18px; height: 18px; }
+body:has(.chat-images-sidebar[open]) { overflow: hidden; }
+@media (pointer: coarse) {
+  .image-chat .chat-images-trigger, .image-chat .chat-images-panel > header button, .image-chat .chat-images-actions button, .image-chat .chat-images-actions a { width: 44px; height: 44px; min-height: 44px; }
+}

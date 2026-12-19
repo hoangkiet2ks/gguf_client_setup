@@ -2,4 +2,4 @@
 cd /d "%~dp0"
 title ComfyUI Proxy Server
 echo Starting ComfyUI Proxy Server...
-node server.js
+node be\server.js

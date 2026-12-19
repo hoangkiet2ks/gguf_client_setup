@@ -4,12 +4,67 @@ Node.js/Express server gửi HTTP request tới ComfyUI (`localhost:8188`) theo 
 
 ---
 
+## Cấu trúc code
+
+```text
+comfy-proxy/
+  fe/                         Frontend React, Vite, Android/Capacitor
+    src/
+      app/                    Khung ứng dụng, menu, trạng thái và theo dõi tác vụ
+      pages/
+        edit/                 Chỉnh sửa ảnh
+        inpaint/              Tô vùng cần sửa
+        reconstruct/          Tái tạo vùng lớn
+        pose/                 Đổi tư thế, chọn ảnh tham chiếu
+        face-uncover/         Xoá vật che mặt, xử lý prompt tham chiếu
+        studio/               Studio ghép ảnh
+        chat/                 Chat chỉnh ảnh, CSS và theme riêng
+        gallery/              Kho ảnh
+        connection/           Kết nối máy AI
+      shared/components/      Thành phần dùng chung giữa các màn hình
+      shared/editor/          Panel vùng tô và nút chạy dùng chung
+      shared/api.js           Kết nối API
+      styles/                 Theme và bố cục dùng chung
+  be/                         Backend Express
+    server.js                 Khởi động server và các API chỉnh ảnh
+    config/                   Đường dẫn dữ liệu, độc lập thư mục khởi chạy
+    services/                 Chat, kho ảnh, xoá vật che mặt, phân tích prompt
+    workflows/                Các hàm tạo workflow Qwen
+    scripts/                  Xử lý Python, tiện ích và chạy thử
+    tests/                    Kiểm tra backend hiện có
+  data/                       Dữ liệu và lịch sử chat hiện có
+  .local-models/              Model phụ trợ cục bộ
+  .env                        Cấu hình máy hiện có
+```
+
+Sửa giao diện màn hình nào thì bắt đầu ở `fe/src/pages/<màn-hình>/`.
+`fe/src/app/App.jsx` ghép khung và chọn màn hình; trạng thái dùng chung và
+theo dõi tác vụ ở `app/useEditorController.jsx` để giữ tiến trình khi đổi màn hình.
+Các màn hình vùng tô dùng chung `shared/editor/InpaintPanel.jsx` qua `MaskedEditorPage.jsx`.
+Thay đổi trong `shared/`, `app/` hoặc `styles/` có thể ảnh hưởng nhiều màn hình.
+Workflow AI nằm trong `be/workflows/qwen.js`; không sửa workflow để đổi giao diện.
+
+Chạy từ thư mục `comfy-proxy`:
+
+```bash
+npm run install:all  # cài các gói FE và BE trên máy mới
+npm start           # giao diện đã build + backend cổng 5174
+npm run dev:fe      # frontend lập trình cổng 5173, không tự đổi cổng
+npm run build       # build frontend
+npm test            # kiểm tra backend hiện có
+```
+
+`runserver.bat`, `start-tailscale-backend.ps1`, `stop-tailscale-backend.ps1`
+và `build-android.bat` vẫn là các điểm chạy ở thư mục gốc. `.env`, `data/`,
+ảnh và model cục bộ giữ nguyên vị trí; backend đọc `.env` từ gốc dự án ngay cả
+khi khởi chạy bên trong `be/`. Không đưa các dữ liệu cục bộ này lên GitHub.
+
 ## Cài đặt
 
 ```bash
 cd comfy-proxy
 cp .env.example .env   # chỉnh sửa .env cho đúng đường dẫn
-npm install
+npm run install:all
 ```
 
 ## Chạy
@@ -20,7 +75,7 @@ npm start
 npm run dev
 ```
 
-Server mặc định chạy trên `http://localhost:3000`.
+Server mặc định chạy trên `http://localhost:5174`.
 
 ---
 
@@ -35,7 +90,7 @@ cp .env.example .env
 
 | Variable              | Default                                              | Mô tả                           |
 |-----------------------|------------------------------------------------------|---------------------------------|
-| `PORT`                | `3000`                                               | Port chạy proxy server          |
+| `PORT`                | `5174`                                               | Port chạy proxy server          |
 | `COMFYUI_HOST`        | `127.0.0.1`                                          | Host của ComfyUI                 |
 | `COMFYUI_PORT`        | `8188`                                               | Port của ComfyUI                 |
 | `COMFYUI_INPUT_DIR`   | `C:\ComfyUI_windows\ComfyUI\input`                   | Thư mục input của ComfyUI        |
@@ -81,7 +136,7 @@ Gửi ảnh + prompt tới ComfyUI, chờ kết quả và trả ảnh về.
 **Ví dụ cURL:**
 
 ```bash
-curl -X POST http://localhost:3000/api/edit \
+curl -X POST http://localhost:5174/api/edit \
   -F "image=@input.png" \
   -F "prompt=change the background to sunset" \
   -F "denoise=0.68" \
@@ -100,7 +155,7 @@ form.append('denoise', 0.7);
 form.append('steps', 4);
 form.append('cfg', 1);
 
-const res = await fetch('http://localhost:3000/api/edit', {
+const res = await fetch('http://localhost:5174/api/edit', {
   method: 'POST',
   body: form
 });
@@ -136,7 +191,7 @@ a.click();
 **Metadata endpoint** — sau khi có filename, tra JSON metadata từ ComfyUI history:
 
 ```js
-const historyRes = await fetch(`http://localhost:3000/api/queue`);
+const historyRes = await fetch(`http://localhost:5174/api/queue`);
 const data = await historyRes.json();
 // Tìm prompt_id trong history.data để lấy chi tiết đầy đủ
 ```
@@ -148,7 +203,7 @@ const data = await historyRes.json();
 Chỉ upload ảnh vào thư mục input của ComfyUI (không chạy workflow).
 
 ```bash
-curl -X POST http://localhost:3000/api/upload \
+curl -X POST http://localhost:5174/api/upload \
   -F "image=@my-image.png"
 ```
 
@@ -164,7 +219,7 @@ curl -X POST http://localhost:3000/api/upload \
 Serve file ảnh từ thư mục output của ComfyUI.
 
 ```bash
-curl http://localhost:3000/api/output/my-generated-image.png -o out.png
+curl http://localhost:5174/api/output/my-generated-image.png -o out.png
 ```
 
 ---
@@ -172,7 +227,7 @@ curl http://localhost:3000/api/output/my-generated-image.png -o out.png
 ### `GET /api/queue` — Trạng thái queue
 
 ```bash
-curl http://localhost:3000/api/queue
+curl http://localhost:5174/api/queue
 ```
 
 ---
@@ -180,7 +235,7 @@ curl http://localhost:3000/api/queue
 ### `GET /api/system_stats` — System stats của ComfyUI
 
 ```bash
-curl http://localhost:3000/api/system_stats
+curl http://localhost:5174/api/system_stats
 ```
 
 ---
@@ -188,7 +243,7 @@ curl http://localhost:3000/api/system_stats
 ### `GET /health` — Health check
 
 ```bash
-curl http://localhost:3000/health
+curl http://localhost:5174/health
 # → { "status": "ok", "comfyui": "http://127.0.0.1:8188" }
 ```
 

@@ -1,0 +1,20 @@
+.file-transfer {
+  position: fixed;
+  z-index: 9999;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #212326;
+  color: #eee;
+  border: 1px solid #ffffff24;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.file-transfer progress { width: min(23vw, 110px); height: 5px; accent-color: #94dbc7; }

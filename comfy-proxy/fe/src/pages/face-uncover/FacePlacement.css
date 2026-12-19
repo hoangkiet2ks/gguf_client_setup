@@ -1,0 +1,9 @@
+.face-placement { padding: 16px; margin: 16px 0; border: 1px solid #44434d; border-radius: 14px; background: #202024; color: #e5e4ea; }
+.face-placement h3 { margin: 0 0 8px; font-size: 1rem; }
+.face-placement p { color: #bab8c4; font-size: .875rem; line-height: 1.6; }
+.face-placement-viewport { max-height: 560px; overflow: auto; background: #111114; border-radius: 10px; }
+.face-placement canvas { display: block; max-width: none; touch-action: none; cursor: move; }
+.face-placement-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+.face-placement label { display: flex; flex-direction: column; gap: 8px; font-size: .85rem; }
+.face-placement input { width: 100%; min-height: 32px; accent-color: #b6a5ed; }
+.face-placement button { padding: 10px 16px; border: 1px solid #625878; border-radius: 8px; background: #35303f; color: #eee; }

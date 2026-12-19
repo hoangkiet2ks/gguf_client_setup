@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: no-preference) {
+  .app button { transition: background-color 140ms ease, border-color 140ms ease, scale 100ms ease; }
+  .app button:active:not(:disabled) { scale: .97; }
+  .app dialog[open], .server-connection-sheet { animation: imagegen-enter 180ms ease-out; }
+  .app .sidebar-drawer[open] { animation: imagegen-slide 190ms ease-out; }
+  .batch-row, .batch-results figure, .app-workspace > section { animation: imagegen-enter 150ms ease-out; }
+  @keyframes imagegen-enter { from { opacity: 0; translate: 0 5px; } }
+  @keyframes imagegen-slide { from { translate: -100% 0; } }
+}
+@media (pointer: coarse) {
+  .batch-actions button, .batch-row > button, .batch-bar button, .batch-dialog button { min-height:44px; min-width:44px; }
+}
+.app button:focus-visible { outline:2px solid #afceff; outline-offset:2px; }
+.pool-select { display:flex; gap:8px; margin:10px 0; }
+.pool-select button { border:1px solid #494b50; background:#25272b; color:#eee; padding:10px; border-radius:10px; cursor:pointer; }
+.library-card > button:first-child[aria-pressed=true] { outline:3px solid #93debf; outline-offset:-3px; }
+.quick-presets { font-size:.86rem; max-height:200px; overflow:auto; }
+.quick-presets summary { cursor:pointer; padding:10px 0; }
+.quick-presets div { display:flex; gap:6px; }
+.quick-presets button { background:#26292f; color:#eee; border:1px solid #45484d; border-radius:8px; margin:3px 0; padding:9px; overflow-wrap:anywhere; cursor:pointer; }
+.quick-presets button:first-child { flex:1; text-align:left; }

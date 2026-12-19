@@ -1,0 +1,43 @@
+/* ── index.css — global resets & dark theme variables ── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e3346;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+::selection {
+  background: #ffffff;
+  color: #090a0f;
+}
+
+:focus-visible {
+  outline: 2.5px solid #ffffff;
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--accent, #ffffff);
+}
+
+

@@ -1,0 +1,42 @@
+/* ── PromptInput.css ──────────────────────────────────────────── */
+
+.prompt-input {
+  display: flex;
+  flex-direction: column;
+}
+
+.prompt-textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border, #2e3346);
+  border-radius: var(--r-sm, 10px);
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text, #ffffff);
+  background: #0f121d;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.prompt-textarea::placeholder {
+  color: var(--text-muted, #94a3b8);
+}
+
+.prompt-textarea:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+  background: #0f121d;
+}
+
+.char-count {
+  align-self: flex-end;
+  font-size: 0.75rem;
+  color: var(--text-muted, #94a3b8);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+

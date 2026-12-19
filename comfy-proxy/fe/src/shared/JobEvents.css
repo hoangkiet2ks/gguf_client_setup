@@ -1,0 +1,7 @@
+.generation-progress {
+  display: grid; grid-template-columns: auto minmax(0,1fr) 4ch; align-items: center;
+  gap: 10px; width: min(100%, 340px); margin: 8px 0; color: #c8cbd1;
+  font-size: 12px; font-variant-numeric: tabular-nums;
+}
+.generation-progress progress { width: 100%; min-width: 0; height: 5px; accent-color: #a5e5cd; }
+.generation-progress strong { color: #a5e5cd; text-align: right; font-weight: 600; }

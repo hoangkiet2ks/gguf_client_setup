@@ -30,3 +30,9 @@ comfy-proxy/tmp-inpaint-*/
 Thumbs.db
 .DS_Store
 .vscode/
+
+# Private signing material and local exports
+*.keystore
+*.jks
+*.p12
+/share-clean/

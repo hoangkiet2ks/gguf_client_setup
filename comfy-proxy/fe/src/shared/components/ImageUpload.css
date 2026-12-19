@@ -1,0 +1,113 @@
+/* ── ImageUpload.css ──────────────────────────────────────────── */
+
+.image-upload {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Drop zone */
+.drop-zone {
+  border: 2px dashed #2e3346;
+  border-radius: var(--r, 14px);
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: #161a26;
+  outline: none;
+}
+
+.drop-zone:hover,
+.drop-zone:focus-visible {
+  border-color: #ffffff;
+  background: #1d2130;
+}
+
+.drop-zone:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+}
+
+.upload-icon {
+  width: 52px;
+  height: 52px;
+  color: #ffffff;
+  transition: transform 0.2s;
+}
+
+.drop-zone:hover .upload-icon {
+  transform: translateY(-2px);
+}
+
+.drop-text {
+  font-size: 0.88rem;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+.drop-text span {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #ffffff;
+}
+
+.drop-hint {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Preview */
+.image-preview {
+  position: relative;
+  border-radius: var(--r, 14px);
+  overflow: hidden;
+  border: 1px solid #2e3346;
+  aspect-ratio: 4 / 3;
+  background: #0f121d;
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.clear-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+  backdrop-filter: blur(4px);
+  z-index: 5;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.clear-btn svg {
+  width: 14px;
+  height: 14px;
+  color: #ffffff;
+}
+
+.clear-btn:hover {
+  background: rgba(239, 68, 68, 0.85);
+  border-color: #ef4444;
+  transform: scale(1.08);
+}
+
+
+.image-upload .pick-from-gallery { margin-top:10px; width:100%; min-height:42px; font:inherit; font-size:.85rem; color:#dfe3ee; background:#25272e; border:1px solid #42444d; border-radius:10px; cursor:pointer; }
+.image-upload .drop-error { margin:8px 0 0; padding:8px 10px; border-radius:8px; background:#4a2932; color:#f3d6dc; font-size:.8rem; }

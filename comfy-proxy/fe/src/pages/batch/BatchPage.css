@@ -1,0 +1,49 @@
+.batch-page,.batch-dialog { color:#eceeed; color-scheme:dark; font-family:inherit; }
+.batch-page { max-width:1280px; margin:0 auto; width:100%; min-width:0; box-sizing:border-box; }
+.batch-page header,.batch-dialog header,.batch-bar,.batch-actions,.batch-row { display:flex; align-items:center; gap:10px; }
+.batch-page header,.batch-dialog header { justify-content:space-between; flex-wrap:wrap; }
+.batch-page h1 { font-size:clamp(1.35rem,2.5vw,2rem); letter-spacing:-.035em; margin:0; }
+.batch-page h2,.batch-dialog h2 { font-size:1.05rem; margin:0; }
+.batch-page button,.batch-dialog button { border:1px solid #3d4245; background:#292c30; border-radius:8px; padding:7px 11px; color:#e4e7e8; font:inherit; font-size:.84rem; cursor:pointer; }
+.batch-page button:hover,.batch-dialog button:hover { border-color:#7b8e83; }
+.batch-page button:disabled,.batch-dialog button:disabled { opacity:.5; cursor:default; }
+.batch-page button.batch-primary,.batch-dialog button.batch-primary { color:#14251c; background:#d9eadd; font-weight:600; border-color:transparent; }
+.batch-bar { margin:20px 0 26px; padding:12px 16px; background:#202623; border-radius:10px; flex-wrap:wrap; }
+.batch-bar strong { font-size:.94rem; }
+.batch-bar strong:before { content:''; display:inline-block; width:8px; height:8px; background:#888; border-radius:50%; margin-right:8px; }
+.batch-bar strong.live:before { background:#9bd5ae; }
+.batch-bar span,.batch-drop,.batch-results p { color:#b0b9b4; font-size:.86rem; }
+.batch-bar button { margin-left:auto; }
+.batch-columns { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:24px; align-items:start; }
+.batch-columns h2,.batch-columns header { min-height:40px; display:flex; align-items:center; }
+.batch-current { min-height:175px; padding:16px; background:#212327; border-radius:12px; display:flex; gap:20px; align-items:center; margin-top:8px; }
+.batch-current > div,.batch-row > span { min-width:0; overflow-wrap:anywhere; }
+.batch-current p { color:#c0cfc5; }
+.batch-thumb { display:block; overflow:hidden; position:relative; border-radius:7px; }
+.batch-thumb img { display:block; width:100%; height:100%; object-fit:cover; }
+.batch-thumb .image-reveal-button { position:absolute; padding:2px; width:26px; height:26px; min-height:0; right:3px; top:3px; }
+.batch-current .batch-thumb { width:38%; height:180px; flex-shrink:0; background:#191b1d; }
+.batch-current img { object-fit:contain; }
+.batch-list { max-height:365px; overflow:auto; margin-top:8px; }
+.batch-row { border-radius:8px; background:#222529; padding:8px; margin-bottom:6px; font-size:.85rem; }
+.batch-row .batch-thumb { width:50px; height:42px; flex:none; }
+.batch-row small { display:block; color:#aeb7b4; }
+.batch-row > span:not(.batch-thumb) { flex:1; }
+.batch-drop { border:1px dashed #444a49; border-radius:8px; padding:14px; text-align:center; }
+.batch-results { border-top:1px solid #353a38; margin-top:26px; padding-top:20px; }
+.batch-results > div { margin-top:14px; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(155px,44%),1fr)); gap:14px; }
+.batch-results figure { margin:0; min-width:0; }
+.batch-results .batch-thumb { aspect-ratio:4/3; background:#212326; }
+.batch-results figcaption { margin-top:6px; color:#bfc4c2; font-size:.82rem; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.batch-error,.batch-dialog [role=alert] { color:#ffb4ad; overflow-wrap:anywhere; }
+.batch-dialog { margin:auto; width:min(450px,calc(100vw - 24px)); max-height:88dvh; box-sizing:border-box; overflow:auto; background:#202326; border:1px solid #404644; border-radius:15px; padding:20px; }
+.batch-dialog::backdrop { background:#000a; }
+.batch-dialog form,.batch-dialog label { display:grid; gap:10px; }
+.batch-dialog form { gap:17px; }
+.batch-dialog label { font-size:.88rem; color:#d4dad7; }
+.batch-dialog textarea,.batch-dialog input[type=number] { width:100%; box-sizing:border-box; color:#f1f3f2; font:inherit; background:#17191c; border:1px solid #404644; border-radius:7px; padding:9px; }
+.batch-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:1150px) { .batch-columns { grid-template-columns:1fr; gap:18px; } }
+@media(max-width:550px) { .batch-current { min-height:100px; } .batch-current .batch-thumb { height:115px; } .batch-bar span { flex-basis:100%; order:3; } }
+.batch-drop { overflow-wrap:anywhere; }
+.batch-row > span:not(.batch-thumb) { min-width:0; }

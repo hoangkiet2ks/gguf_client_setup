@@ -1,0 +1,14 @@
+/* Immediate concealment: no transition that could flash the unblurred image. */
+img.privacy-image-hidden { filter: blur(32px) brightness(.45) !important; clip-path: inset(0); user-select: none; }
+.privacy-image-frame { position: relative; overflow: hidden; border-radius: 12px; }
+.chat-images-list article, .comparison-card, .lightbox-content, .main-image-wrap { position: relative; }
+button.image-reveal-button.image-reveal-button { position: absolute; top: 8px; left: 8px; z-index: 5; display: grid; place-items: center; width: 34px; height: 34px; min-height: 34px; margin: 0; padding: 7px; border: 1px solid #ffffff45; border-radius: 9px; background: #1c1d22ed; color: #f2f2f5; cursor: pointer; box-shadow: 0 2px 8px #0005; }
+button.image-reveal-button svg { width: 20px; height: 20px; }
+button.image-reveal-button:hover { background: #3a3c44; }
+button.image-reveal-button:focus-visible { outline: 2px solid #afc9ff; outline-offset: 2px; }
+.sidebar-rail .privacy-mode-button[aria-pressed="true"] { background: #3c4354; color: #d8e4ff; }
+.chat-preview-stage { position: relative; }
+.chat-user .privacy-image-frame { width: 72px; }
+.chat-assistant > .privacy-image-frame { width: fit-content; max-width: 100%; }
+.library-card:has(> .image-reveal-button) .library-downloaded-badge { top: auto; bottom: 8px; }
+@media (pointer: coarse) { button.image-reveal-button.image-reveal-button { width: 44px; height: 44px; min-height: 44px; } }
